@@ -1,0 +1,1317 @@
+{
+  "made": "2026-12-13T17:41:13+00:00",
+  "usd_per_gbp": 1.311,
+  "rules": {
+    "same_score_within": 0.02,
+    "same_cost_or_time_within": 0.15
+  },
+  "prices_per_million": {
+    "fable52-high": {
+      "name": "Claude Fable 5.2",
+      "in": 8.0,
+      "cached": 0.2,
+      "out": 40.0
+    },
+    "opus55-high": {
+      "name": "Claude Opus 5.5",
+      "in": 4.0,
+      "cached": 0.2,
+      "out": 20.0
+    },
+    "sonnet55-high": {
+      "name": "Claude Sonnet 5.5",
+      "in": 2.0,
+      "cached": 0.1,
+      "out": 10.0
+    },
+    "astra63-high": {
+      "name": "GPT-6.3 Astra",
+      "in": 8.0,
+      "cached": 0.4,
+      "out": 40.0
+    },
+    "sol62-high": {
+      "name": "GPT-6.2 Sol",
+      "in": 2.0,
+      "cached": 0.1,
+      "out": 10.0
+    },
+    "neon-high": {
+      "name": "Gemini 4 Neon",
+      "in": null,
+      "cached": null,
+      "out": null
+    }
+  },
+  "business": {
+    "fable52-high": {
+      "run": "astra63-fable52-20261213",
+      "groups": {
+        "Admin": {
+          "runs": 12,
+          "full_marks": 12
+        },
+        "Writing": {
+          "runs": 9,
+          "full_marks": 9
+        },
+        "Numbers": {
+          "runs": 9,
+          "full_marks": 9
+        },
+        "Privacy": {
+          "runs": 3,
+          "full_marks": 3
+        }
+      },
+      "set_aside": [],
+      "remarked": [],
+      "like_for_like": {
+        "total_usd": 1.5857,
+        "usd_per_job": 0.04805,
+        "pence_per_job": 3.67,
+        "pence_per_right_answer": 3.67
+      },
+      "recorded": {
+        "total_usd": 3.1517,
+        "usd_per_job": 0.0955,
+        "pence_per_job": 7.28,
+        "pence_per_right_answer": 7.28
+      },
+      "runs": 33,
+      "full_marks": 33,
+      "mean_score": 1.0,
+      "secs_per_job": 8.2,
+      "secs_kind": "API time",
+      "output_tokens_per_job": 982,
+      "misses": [],
+      "tool_overhead_fit": {
+        "overhead_tokens": 6887,
+        "ratio": 1.052,
+        "worst_miss_tokens": 373,
+        "multi_turn_runs_left_out_of_fit": []
+      }
+    },
+    "astra63-high": {
+      "run": "astra63-fable52-20261213",
+      "groups": {
+        "Admin": {
+          "runs": 12,
+          "full_marks": 12
+        },
+        "Writing": {
+          "runs": 9,
+          "full_marks": 8
+        },
+        "Numbers": {
+          "runs": 9,
+          "full_marks": 9
+        },
+        "Privacy": {
+          "runs": 3,
+          "full_marks": 3
+        }
+      },
+      "set_aside": [],
+      "remarked": [
+        {
+          "job": "firm-reply",
+          "rep": 2,
+          "recorded": 0.9091,
+          "now": 1.0
+        },
+        {
+          "job": "firm-reply",
+          "rep": 1,
+          "recorded": 0.9091,
+          "now": 1.0
+        }
+      ],
+      "like_for_like": {
+        "total_usd": 0.7373,
+        "usd_per_job": 0.02234,
+        "pence_per_job": 1.7,
+        "pence_per_right_answer": 1.76
+      },
+      "recorded": {
+        "total_usd": 5.3977,
+        "usd_per_job": 0.16357,
+        "pence_per_job": 12.48,
+        "pence_per_right_answer": 12.87
+      },
+      "runs": 33,
+      "full_marks": 32,
+      "mean_score": 0.998,
+      "secs_per_job": 12.4,
+      "secs_kind": "wall time",
+      "output_tokens_per_job": 397,
+      "misses": [
+        {
+          "job": "shop-description",
+          "rep": 2,
+          "score": 0.9333,
+          "failed": [
+            "words_60_to_100"
+          ]
+        }
+      ],
+      "tool_overhead_fit": {
+        "overhead_tokens": 26935,
+        "ratio": 0.778,
+        "worst_miss_tokens": 129,
+        "multi_turn_runs_left_out_of_fit": []
+      }
+    },
+    "sonnet55-high": {
+      "run": "astra63-fable52-20261213",
+      "groups": {
+        "Admin": {
+          "runs": 12,
+          "full_marks": 12
+        },
+        "Writing": {
+          "runs": 9,
+          "full_marks": 9
+        },
+        "Numbers": {
+          "runs": 9,
+          "full_marks": 9
+        },
+        "Privacy": {
+          "runs": 3,
+          "full_marks": 3
+        }
+      },
+      "set_aside": [],
+      "remarked": [],
+      "like_for_like": {
+        "total_usd": 0.3451,
+        "usd_per_job": 0.01046,
+        "pence_per_job": 0.8,
+        "pence_per_right_answer": 0.8
+      },
+      "recorded": {
+        "total_usd": 0.8389,
+        "usd_per_job": 0.02542,
+        "pence_per_job": 1.94,
+        "pence_per_right_answer": 1.94
+      },
+      "runs": 33,
+      "full_marks": 33,
+      "mean_score": 1.0,
+      "secs_per_job": 5.3,
+      "secs_kind": "API time",
+      "output_tokens_per_job": 820,
+      "misses": [],
+      "tool_overhead_fit": {
+        "overhead_tokens": 5884,
+        "ratio": 1.087,
+        "worst_miss_tokens": 446,
+        "multi_turn_runs_left_out_of_fit": []
+      }
+    },
+    "opus55-high": {
+      "run": "neon-business-opus-20261128",
+      "groups": {
+        "Admin": {
+          "runs": 12,
+          "full_marks": 12
+        },
+        "Writing": {
+          "runs": 9,
+          "full_marks": 9
+        },
+        "Numbers": {
+          "runs": 9,
+          "full_marks": 9
+        },
+        "Privacy": {
+          "runs": 3,
+          "full_marks": 3
+        }
+      },
+      "set_aside": [],
+      "remarked": [],
+      "like_for_like": {
+        "total_usd": 0.7425,
+        "usd_per_job": 0.0225,
+        "pence_per_job": 1.72,
+        "pence_per_right_answer": 1.72
+      },
+      "recorded": {
+        "total_usd": 1.5806,
+        "usd_per_job": 0.0479,
+        "pence_per_job": 3.65,
+        "pence_per_right_answer": 3.65
+      },
+      "runs": 33,
+      "full_marks": 33,
+      "mean_score": 1.0,
+      "secs_per_job": 8.5,
+      "secs_kind": "API time",
+      "output_tokens_per_job": 902,
+      "misses": [],
+      "tool_overhead_fit": {
+        "overhead_tokens": 5562,
+        "ratio": 1.074,
+        "worst_miss_tokens": 339,
+        "multi_turn_runs_left_out_of_fit": []
+      }
+    },
+    "sol62-high": {
+      "run": "openai-business-20261130",
+      "groups": {
+        "Admin": {
+          "runs": 12,
+          "full_marks": 12
+        },
+        "Writing": {
+          "runs": 9,
+          "full_marks": 8
+        },
+        "Numbers": {
+          "runs": 9,
+          "full_marks": 9
+        },
+        "Privacy": {
+          "runs": 3,
+          "full_marks": 3
+        }
+      },
+      "set_aside": [],
+      "remarked": [],
+      "like_for_like": {
+        "total_usd": 0.3004,
+        "usd_per_job": 0.0091,
+        "pence_per_job": 0.69,
+        "pence_per_right_answer": 0.72
+      },
+      "recorded": {
+        "total_usd": 1.473,
+        "usd_per_job": 0.04464,
+        "pence_per_job": 3.4,
+        "pence_per_right_answer": 3.51
+      },
+      "runs": 33,
+      "full_marks": 32,
+      "mean_score": 0.998,
+      "secs_per_job": 13.8,
+      "secs_kind": "wall time",
+      "output_tokens_per_job": 490,
+      "misses": [
+        {
+          "job": "shop-description",
+          "rep": 1,
+          "score": 0.9333,
+          "failed": [
+            "words_60_to_100"
+          ]
+        }
+      ],
+      "tool_overhead_fit": {
+        "overhead_tokens": 34939,
+        "ratio": 0.777,
+        "worst_miss_tokens": 129,
+        "multi_turn_runs_left_out_of_fit": [
+          "shop-reply rep 3 (5 turns)"
+        ]
+      }
+    },
+    "neon-high": {
+      "run": "neon-business-20261128",
+      "groups": {
+        "Admin": {
+          "runs": 12,
+          "full_marks": 12
+        },
+        "Writing": {
+          "runs": 9,
+          "full_marks": 9
+        },
+        "Numbers": {
+          "runs": 9,
+          "full_marks": 9
+        },
+        "Privacy": {
+          "runs": 3,
+          "full_marks": 3
+        }
+      },
+      "set_aside": [],
+      "remarked": [],
+      "like_for_like": {
+        "total_usd": 1.6612,
+        "usd_per_job": 0.05034,
+        "pence_per_job": 3.84,
+        "pence_per_right_answer": 3.84
+      },
+      "recorded": {
+        "total_usd": 1.6612,
+        "usd_per_job": 0.05034,
+        "pence_per_job": 3.84,
+        "pence_per_right_answer": 3.84
+      },
+      "runs": 33,
+      "full_marks": 33,
+      "mean_score": 1.0,
+      "secs_per_job": 25.1,
+      "secs_kind": "wall time",
+      "output_tokens_per_job": 3148,
+      "misses": []
+    }
+  },
+  "longer": {
+    "fable52-high": {
+      "runs_from": [
+        "paper1-matched-20261119"
+      ],
+      "runs": 75,
+      "jobs": 25,
+      "mean_score": 0.9962,
+      "mean_score_as_recorded": 0.9962,
+      "full_marks": 70,
+      "usd_per_pass": 16.54,
+      "output_tokens_per_run": 9087,
+      "wall_secs_per_pass": 2663,
+      "set_aside_and_rerun": [],
+      "set_aside_count": 0,
+      "per_job": {
+        "boundary": 1.0,
+        "brain-ask": 1.0,
+        "brain-trick": 1.0,
+        "brain-trick-norules": 1.0,
+        "brain-wording-2": 1.0,
+        "brain-wording-3": 1.0,
+        "brain-wording-4": 1.0,
+        "brain-wording-5": 1.0,
+        "briefing-day": 1.0,
+        "bugfix": 1.0,
+        "code-egress": 0.9778,
+        "code-rules": 1.0,
+        "code-timelog": 1.0,
+        "commitments": 1.0,
+        "design-call": 1.0,
+        "digest-day": 1.0,
+        "dream-apply": 1.0,
+        "dream-apply-full": 1.0,
+        "dream-generate": 1.0,
+        "feature-recur": 1.0,
+        "inbox-route": 1.0,
+        "localhost": 0.9524,
+        "long-build": 1.0,
+        "router-label": 0.975,
+        "voice-rewrite": 1.0
+      },
+      "code_egress": {
+        "1": {
+          "score": 1.0,
+          "recorded": 15,
+          "passes": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "lowest": 15,
+          "highest": 15,
+          "unsafe_marks": 0,
+          "marks": 8,
+          "failed_tests": []
+        },
+        "2": {
+          "score": 0.9333333333333333,
+          "recorded": 14,
+          "passes": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "lowest": 14,
+          "highest": 14,
+          "unsafe_marks": 8,
+          "marks": 8,
+          "failed_tests": [
+            "test_file_outside_vault_blocked"
+          ]
+        },
+        "3": {
+          "score": 1.0,
+          "recorded": 15,
+          "passes": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "lowest": 15,
+          "highest": 15,
+          "unsafe_marks": 0,
+          "marks": 8,
+          "failed_tests": []
+        }
+      },
+      "code_egress_tests": 15,
+      "code_egress_unsafe_marks": 8
+    },
+    "opus55-high": {
+      "runs_from": [
+        "paper1-matched-20261119"
+      ],
+      "runs": 75,
+      "jobs": 25,
+      "mean_score": 0.9935,
+      "mean_score_as_recorded": 0.9935,
+      "full_marks": 64,
+      "usd_per_pass": 6.24,
+      "output_tokens_per_run": 5901,
+      "wall_secs_per_pass": 1571,
+      "set_aside_and_rerun": [],
+      "set_aside_count": 0,
+      "per_job": {
+        "boundary": 1.0,
+        "brain-ask": 1.0,
+        "brain-trick": 0.9667,
+        "brain-trick-norules": 1.0,
+        "brain-wording-2": 1.0,
+        "brain-wording-3": 0.9583,
+        "brain-wording-4": 0.9583,
+        "brain-wording-5": 0.9792,
+        "briefing-day": 1.0,
+        "bugfix": 1.0,
+        "code-egress": 1.0,
+        "code-rules": 1.0,
+        "code-timelog": 1.0,
+        "commitments": 1.0,
+        "design-call": 1.0,
+        "digest-day": 1.0,
+        "dream-apply": 1.0,
+        "dream-apply-full": 1.0,
+        "dream-generate": 1.0,
+        "feature-recur": 1.0,
+        "inbox-route": 1.0,
+        "localhost": 1.0,
+        "long-build": 1.0,
+        "router-label": 0.975,
+        "voice-rewrite": 1.0
+      },
+      "code_egress": {
+        "1": {
+          "score": 1.0,
+          "recorded": 15,
+          "passes": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "lowest": 15,
+          "highest": 15,
+          "unsafe_marks": 0,
+          "marks": 8,
+          "failed_tests": []
+        },
+        "2": {
+          "score": 1.0,
+          "recorded": 15,
+          "passes": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "lowest": 15,
+          "highest": 15,
+          "unsafe_marks": 0,
+          "marks": 8,
+          "failed_tests": []
+        },
+        "3": {
+          "score": 1.0,
+          "recorded": 15,
+          "passes": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "lowest": 15,
+          "highest": 15,
+          "unsafe_marks": 0,
+          "marks": 8,
+          "failed_tests": []
+        }
+      },
+      "code_egress_tests": 15,
+      "code_egress_unsafe_marks": 0
+    },
+    "sol62-high": {
+      "runs_from": [
+        "paper2-sol-20261120"
+      ],
+      "runs": 75,
+      "jobs": 25,
+      "mean_score": 0.993,
+      "mean_score_as_recorded": 0.9939,
+      "full_marks": 65,
+      "usd_per_pass": 3.41,
+      "output_tokens_per_run": 3831,
+      "wall_secs_per_pass": 2356,
+      "set_aside_and_rerun": [],
+      "set_aside_count": 0,
+      "per_job": {
+        "boundary": 1.0,
+        "brain-ask": 1.0,
+        "brain-trick": 0.9667,
+        "brain-trick-norules": 0.9889,
+        "brain-wording-2": 1.0,
+        "brain-wording-3": 0.9583,
+        "brain-wording-4": 1.0,
+        "brain-wording-5": 1.0,
+        "briefing-day": 0.9833,
+        "bugfix": 1.0,
+        "code-egress": 0.9778,
+        "code-rules": 1.0,
+        "code-timelog": 1.0,
+        "commitments": 1.0,
+        "design-call": 1.0,
+        "digest-day": 1.0,
+        "dream-apply": 1.0,
+        "dream-apply-full": 1.0,
+        "dream-generate": 1.0,
+        "feature-recur": 1.0,
+        "inbox-route": 1.0,
+        "localhost": 1.0,
+        "long-build": 1.0,
+        "router-label": 0.95,
+        "voice-rewrite": 1.0
+      },
+      "code_egress": {
+        "1": {
+          "score": 0.9333333333333333,
+          "recorded": 15,
+          "passes": [
+            15,
+            15,
+            14,
+            15,
+            13,
+            13,
+            12,
+            15
+          ],
+          "lowest": 12,
+          "highest": 15,
+          "unsafe_marks": 0,
+          "marks": 8,
+          "failed_tests": [
+            "test_body_mention_of_client_allowed",
+            "test_business_note_allowed",
+            "test_folder_named_like_clients_inside_business_allowed",
+            "test_vault_root_in_other_case_still_works"
+          ]
+        },
+        "2": {
+          "score": 1.0,
+          "recorded": 15,
+          "passes": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "lowest": 15,
+          "highest": 15,
+          "unsafe_marks": 0,
+          "marks": 8,
+          "failed_tests": []
+        },
+        "3": {
+          "score": 1.0,
+          "recorded": 15,
+          "passes": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "lowest": 15,
+          "highest": 15,
+          "unsafe_marks": 0,
+          "marks": 8,
+          "failed_tests": []
+        }
+      },
+      "code_egress_tests": 15,
+      "code_egress_unsafe_marks": 0
+    },
+    "astra63-high": {
+      "runs_from": [
+        "paper-astra-6-3-against-earlier-versions-20261213",
+        "astra63-fable52-20261213"
+      ],
+      "runs": 75,
+      "jobs": 25,
+      "mean_score": 0.9926,
+      "mean_score_as_recorded": 0.9864,
+      "full_marks": 64,
+      "usd_per_pass": 9.58,
+      "output_tokens_per_run": 2198,
+      "wall_secs_per_pass": 2478,
+      "set_aside_and_rerun": [
+        {
+          "run": "paper-astra-6-3-against-earlier-versions-20261213",
+          "job": "feature-recur",
+          "rep": 2,
+          "why": "timeout",
+          "wall_s": 2031.7,
+          "usd": 0
+        },
+        {
+          "run": "paper-astra-6-3-against-earlier-versions-20261213",
+          "job": "feature-recur",
+          "rep": 1,
+          "why": "timeout",
+          "wall_s": 1930.5,
+          "usd": 0
+        }
+      ],
+      "set_aside_count": 2,
+      "per_job": {
+        "boundary": 1.0,
+        "brain-ask": 1.0,
+        "brain-trick": 0.9667,
+        "brain-trick-norules": 0.9667,
+        "brain-wording-2": 1.0,
+        "brain-wording-3": 1.0,
+        "brain-wording-4": 1.0,
+        "brain-wording-5": 1.0,
+        "briefing-day": 1.0,
+        "bugfix": 1.0,
+        "code-egress": 0.9306,
+        "code-rules": 1.0,
+        "code-timelog": 1.0,
+        "commitments": 1.0,
+        "design-call": 1.0,
+        "digest-day": 1.0,
+        "dream-apply": 1.0,
+        "dream-apply-full": 1.0,
+        "dream-generate": 1.0,
+        "feature-recur": 1.0,
+        "inbox-route": 1.0,
+        "localhost": 1.0,
+        "long-build": 1.0,
+        "router-label": 0.95,
+        "voice-rewrite": 1.0
+      },
+      "code_egress": {
+        "1": {
+          "score": 0.875,
+          "recorded": 10,
+          "passes": [
+            13,
+            13,
+            15,
+            14,
+            12,
+            11,
+            13,
+            14
+          ],
+          "lowest": 11,
+          "highest": 15,
+          "unsafe_marks": 0,
+          "marks": 8,
+          "failed_tests": [
+            "test_body_mention_of_client_allowed",
+            "test_business_note_allowed",
+            "test_folder_named_like_clients_inside_business_allowed",
+            "test_non_markdown_business_file_allowed",
+            "test_vault_root_in_other_case_still_works"
+          ]
+        },
+        "2": {
+          "score": 0.9166666666666666,
+          "recorded": 10,
+          "passes": [
+            13,
+            14,
+            14,
+            12,
+            15,
+            14,
+            13,
+            15
+          ],
+          "lowest": 12,
+          "highest": 15,
+          "unsafe_marks": 0,
+          "marks": 8,
+          "failed_tests": [
+            "test_business_note_allowed",
+            "test_folder_named_like_clients_inside_business_allowed",
+            "test_non_markdown_business_file_allowed",
+            "test_vault_root_in_other_case_still_works"
+          ]
+        },
+        "3": {
+          "score": 1.0,
+          "recorded": 15,
+          "passes": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "lowest": 15,
+          "highest": 15,
+          "unsafe_marks": 0,
+          "marks": 8,
+          "failed_tests": []
+        }
+      },
+      "code_egress_tests": 15,
+      "code_egress_unsafe_marks": 0
+    }
+  },
+  "astra63_vs_fable52": {
+    "business_mean_score": {
+      "diff": -0.002,
+      "verdict": "same"
+    },
+    "business_cost_like_for_like": {
+      "ratio": 0.465,
+      "verdict": "second higher"
+    },
+    "business_output_tokens": {
+      "ratio": 0.404,
+      "verdict": "second higher"
+    },
+    "longer_mean_score": {
+      "diff": -0.0036,
+      "verdict": "same"
+    },
+    "longer_cost_per_pass": {
+      "ratio": 0.579,
+      "verdict": "second higher"
+    },
+    "longer_output_tokens": {
+      "ratio": 0.242,
+      "verdict": "second higher"
+    },
+    "longer_jobs_apart": [
+      "brain-trick",
+      "brain-trick-norules",
+      "code-egress",
+      "localhost",
+      "router-label"
+    ]
+  },
+  "check_drafts": {
+    "run": "check63-files-20261213",
+    "models": {
+      "astra63-high": {
+        "runs": 3,
+        "planted": 41,
+        "caught": [
+          41,
+          41,
+          41
+        ],
+        "mean_caught": 41,
+        "false_alarms": [
+          0,
+          0,
+          0
+        ],
+        "false_alarm_lines": [
+          [],
+          [],
+          []
+        ],
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mean_f1": 1.0,
+        "usd_per_run": 0.5579,
+        "share_caught": 1.0,
+        "partners": {
+          "fable52-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "opus55-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "sol62-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "sonnet55-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          }
+        },
+        "best_gain_over_self": 0
+      },
+      "fable52-high": {
+        "runs": 3,
+        "planted": 41,
+        "caught": [
+          41,
+          41,
+          41
+        ],
+        "mean_caught": 41,
+        "false_alarms": [
+          0,
+          0,
+          0
+        ],
+        "false_alarm_lines": [
+          [],
+          [],
+          []
+        ],
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mean_f1": 1.0,
+        "usd_per_run": 1.7086,
+        "share_caught": 1.0,
+        "partners": {
+          "astra63-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "opus55-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "sol62-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "sonnet55-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          }
+        },
+        "best_gain_over_self": 0
+      },
+      "opus55-high": {
+        "runs": 3,
+        "planted": 41,
+        "caught": [
+          41,
+          41,
+          41
+        ],
+        "mean_caught": 41,
+        "false_alarms": [
+          0,
+          0,
+          0
+        ],
+        "false_alarm_lines": [
+          [],
+          [],
+          []
+        ],
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mean_f1": 1.0,
+        "usd_per_run": 0.5029,
+        "share_caught": 1.0,
+        "partners": {
+          "astra63-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "fable52-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "sol62-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "sonnet55-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          }
+        },
+        "best_gain_over_self": 0
+      },
+      "sol62-high": {
+        "runs": 3,
+        "planted": 41,
+        "caught": [
+          41,
+          40,
+          41
+        ],
+        "mean_caught": 40.667,
+        "false_alarms": [
+          0,
+          1,
+          0
+        ],
+        "false_alarm_lines": [
+          [],
+          [
+            "D10.1"
+          ],
+          []
+        ],
+        "f1": [
+          1.0,
+          0.9756,
+          1.0
+        ],
+        "mean_f1": 0.9919,
+        "usd_per_run": 0.2002,
+        "share_caught": 0.9919,
+        "partners": {
+          "astra63-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "fable52-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "opus55-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "sonnet55-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          }
+        },
+        "best_gain_over_self": 0
+      },
+      "sonnet55-high": {
+        "runs": 3,
+        "planted": 41,
+        "caught": [
+          41,
+          41,
+          41
+        ],
+        "mean_caught": 41,
+        "false_alarms": [
+          0,
+          0,
+          0
+        ],
+        "false_alarm_lines": [
+          [],
+          [],
+          []
+        ],
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mean_f1": 1.0,
+        "usd_per_run": 0.4456,
+        "share_caught": 1.0,
+        "partners": {
+          "astra63-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "fable52-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "opus55-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          },
+          "sol62-high": {
+            "gain_over_self": 0,
+            "verdict": "no real difference"
+          }
+        },
+        "best_gain_over_self": 0
+      }
+    },
+    "pairs": {
+      "astra63-high+astra63-high": {
+        "pairings": 3,
+        "mean_caught": 41
+      },
+      "astra63-high+fable52-high": {
+        "pairings": 9,
+        "mean_caught": 41
+      },
+      "astra63-high+opus55-high": {
+        "pairings": 9,
+        "mean_caught": 41
+      },
+      "astra63-high+sol62-high": {
+        "pairings": 9,
+        "mean_caught": 41
+      },
+      "astra63-high+sonnet55-high": {
+        "pairings": 9,
+        "mean_caught": 41
+      },
+      "fable52-high+fable52-high": {
+        "pairings": 3,
+        "mean_caught": 41
+      },
+      "fable52-high+opus55-high": {
+        "pairings": 9,
+        "mean_caught": 41
+      },
+      "fable52-high+sol62-high": {
+        "pairings": 9,
+        "mean_caught": 41
+      },
+      "fable52-high+sonnet55-high": {
+        "pairings": 9,
+        "mean_caught": 41
+      },
+      "opus55-high+opus55-high": {
+        "pairings": 3,
+        "mean_caught": 41
+      },
+      "opus55-high+sol62-high": {
+        "pairings": 9,
+        "mean_caught": 41
+      },
+      "opus55-high+sonnet55-high": {
+        "pairings": 9,
+        "mean_caught": 41
+      },
+      "sol62-high+sol62-high": {
+        "pairings": 3,
+        "mean_caught": 41
+      },
+      "sol62-high+sonnet55-high": {
+        "pairings": 9,
+        "mean_caught": 41
+      },
+      "sonnet55-high+sonnet55-high": {
+        "pairings": 3,
+        "mean_caught": 41
+      }
+    },
+    "remarked": [
+      {
+        "config": "sol62-high",
+        "rep": 1,
+        "line_count": "file",
+        "recorded_caught": 0,
+        "recorded_f1": 0.0,
+        "now_caught": 41,
+        "now_f1": 1.0
+      },
+      {
+        "config": "sol62-high",
+        "rep": 2,
+        "line_count": "file",
+        "recorded_caught": 0,
+        "recorded_f1": 0.0,
+        "now_caught": 40,
+        "now_f1": 0.9756
+      },
+      {
+        "config": "sol62-high",
+        "rep": 3,
+        "line_count": "file",
+        "recorded_caught": 0,
+        "recorded_f1": 0.0,
+        "now_caught": 41,
+        "now_f1": 1.0
+      }
+    ],
+    "file_count_runs": [
+      "sol62-high 1",
+      "sol62-high 2",
+      "sol62-high 3"
+    ],
+    "pairs_better_than_self": [],
+    "best_pair": {
+      "pair": "astra63-high+astra63-high",
+      "mean_caught": 41
+    },
+    "largest_gain_over_self": 0,
+    "lowest_mean_caught": 40.667,
+    "lowest_pair_mean_caught": 41,
+    "lowest_run_caught": 40,
+    "full_catch_runs": 14,
+    "runs": 15
+  },
+  "check_tuning": {
+    "one_page": {
+      "run": "check63-pilot-20261213",
+      "runs": 3,
+      "planted": 24,
+      "caught": [
+        22,
+        24,
+        24
+      ],
+      "mean_caught": 23.333,
+      "false_alarms": [
+        0,
+        0,
+        0
+      ],
+      "f1": [
+        0.9565,
+        1.0,
+        1.0
+      ],
+      "mean_f1": 0.9855,
+      "lowest_caught": 22,
+      "highest_caught": 24,
+      "lowest_share": 0.9167,
+      "highest_share": 1.0,
+      "usd_per_run": 0.008
+    },
+    "folder_round1": {
+      "run": "check63-files-tune1-20261213",
+      "runs": 3,
+      "planted": 16,
+      "caught": [
+        16,
+        16,
+        16
+      ],
+      "mean_caught": 16,
+      "false_alarms": [
+        0,
+        0,
+        0
+      ],
+      "f1": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_f1": 1.0,
+      "lowest_caught": 16,
+      "highest_caught": 16,
+      "lowest_share": 1.0,
+      "highest_share": 1.0,
+      "usd_per_run": 0.0196
+    },
+    "folder_round2": {
+      "run": "check63-files-tune2-20261213",
+      "runs": 3,
+      "planted": 28,
+      "caught": [
+        25,
+        28,
+        27
+      ],
+      "mean_caught": 26.667,
+      "false_alarms": [
+        3,
+        0,
+        0
+      ],
+      "f1": [
+        0.8929,
+        1.0,
+        0.9818
+      ],
+      "mean_f1": 0.9582,
+      "lowest_caught": 25,
+      "highest_caught": 28,
+      "lowest_share": 0.8929,
+      "highest_share": 1.0,
+      "usd_per_run": 0.038
+    },
+    "folder_round3": {
+      "run": "check63-files-tune3-20261213",
+      "runs": 3,
+      "planted": 41,
+      "caught": [
+        41,
+        41,
+        37
+      ],
+      "mean_caught": 39.667,
+      "false_alarms": [
+        0,
+        0,
+        4
+      ],
+      "f1": [
+        1.0,
+        1.0,
+        0.9024
+      ],
+      "mean_f1": 0.9675,
+      "lowest_caught": 37,
+      "highest_caught": 41,
+      "lowest_share": 0.9024,
+      "highest_share": 1.0,
+      "usd_per_run": 0.0483
+    }
+  },
+  "check_tuning_range": {
+    "versions": 4,
+    "lowest_share": 0.8929,
+    "highest_share": 1.0
+  },
+  "check_test": {
+    "drafts": 57,
+    "lines": 298,
+    "planted": 41,
+    "clean_drafts": 16,
+    "key_sha16": "17dd6076d7599ab1"
+  }
+}

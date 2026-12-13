@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>GPT-6.3 Astra and Claude Fable 5.2 on a small business's work</title>
+<meta name="author" content="Joseph Riggs">
+<!-- Every V: marker in double braces is filled by scripts/build.py from data/numbers.json. -->
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 22mm 24mm 22mm;
+    @bottom-center { content: counter(page); font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; font-size: 9pt; color: #666; }
+  }
+  :root { --ink: #1d1d1b; --muted: #5f5f5b; --rule: #1d1d1b; --hair: #b9b9b4; --link: #275b59; }
+  html { background: #ffffff; }
+  body {
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, "TeX Gyre Pagella", serif;
+    font-size: 10.5pt; line-height: 1.42; color: var(--ink); background: #ffffff;
+    max-width: 166mm; margin: 0 auto; padding: 0;
+    hyphens: auto; -webkit-hyphens: auto; text-align: justify;
+    font-variant-numeric: lining-nums;
+  }
+  a { color: var(--link); text-decoration: none; }
+  .status { font-size: 8.5pt; color: var(--muted); display: flex; justify-content: space-between; border-bottom: 0.4pt solid var(--hair); padding-bottom: 3pt; margin-bottom: 18pt; text-align: left; }
+  h1.title { font-size: 17pt; line-height: 1.22; font-weight: bold; text-align: center; margin: 0 6mm 10pt; hyphens: none; }
+  .authors { text-align: center; font-size: 11pt; margin-bottom: 2pt; }
+  .affil { text-align: center; font-size: 9pt; color: var(--muted); margin-bottom: 1pt; }
+  .abstract { margin: 16pt 9mm 6pt; font-size: 9.8pt; }
+  .abstract h2 { font-size: 10pt; text-align: center; margin: 0 0 4pt; font-weight: bold; }
+  .keywords { margin: 0 9mm 16pt; font-size: 9.2pt; }
+  h2 { font-size: 12pt; margin: 16pt 0 5pt; font-weight: bold; break-after: avoid; text-align: left; }
+  h3 { font-size: 10.5pt; margin: 11pt 0 3pt; font-weight: bold; break-after: avoid; text-align: left; }
+  p { margin: 0 0 6pt; orphans: 3; widows: 3; }
+  .run-in { font-weight: bold; }
+  figure { margin: 12pt 0 12pt; break-inside: avoid; }
+  figure img { width: 100%; display: block; }
+  figure.tall img { width: 88%; margin: 0 auto; }
+  figcaption, .caption { font-size: 9pt; line-height: 1.35; text-align: left; }
+  figcaption { margin-top: 6pt; }
+  .tablewrap { margin: 12pt 0 12pt; break-inside: avoid; }
+  .tablewrap.can-break { break-inside: auto; }
+  .can-break .caption { break-after: avoid; }
+  thead { display: table-header-group; }
+  tbody tr { break-inside: avoid; }
+  table.b1 { font-size: 7.6pt; }
+  table.b1 td:nth-child(1) { white-space: nowrap; }
+  .caption { margin-bottom: 4pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.8pt; line-height: 1.3; text-align: left; hyphens: none; }
+  thead tr:first-child th { border-top: 1pt solid var(--rule); }
+  thead th { border-bottom: 0.5pt solid var(--rule); font-weight: bold; padding: 3pt 5pt; vertical-align: bottom; }
+  tbody td { padding: 2.2pt 5pt; vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 1pt solid var(--rule); }
+  td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+  .wide td:first-child { white-space: nowrap; }
+  table.rules { font-size: 8.4pt; table-layout: fixed; }
+  table.rules th:nth-child(1) { width: 21%; }
+  table.rules th:nth-child(2) { width: 19%; }
+  table.rules th:nth-child(3) { width: 36%; }
+  table.rules th:nth-child(4) { width: 24%; }
+  .note { font-size: 8.3pt; color: var(--muted); margin-top: 3pt; text-align: left; }
+  .refs { font-size: 9pt; text-align: left; }
+  .refs ol { padding-left: 18pt; margin: 0; }
+  .refs li { margin-bottom: 3pt; }
+  .endmatter h2 { font-size: 10.5pt; margin-top: 12pt; }
+  .endmatter p { font-size: 9.6pt; }
+  .page-break { break-before: page; }
+  table.b3 { font-size: 7.8pt; }
+  .rng { color: var(--muted); font-size: 7pt; }
+  .box { border: 0.8pt solid var(--rule); padding: 6pt 9pt 3pt; margin: 10pt 0 12pt; break-inside: avoid; font-size: 9.3pt; text-align: left; }
+  .box .boxhead { font-weight: bold; margin-bottom: 4pt; }
+  .box p { margin: 0 0 4pt; }
+  ul.findings { margin: 0 0 6pt; padding-left: 16pt; }
+  ul.findings li { margin-bottom: 3pt; }
+  .box ol { margin: 0 0 4pt; padding-left: 16pt; }
+  .box li { margin-bottom: 2pt; }
+  ol.limits { margin: 0 0 6pt; padding-left: 18pt; }
+  ol.limits li { margin-bottom: 3pt; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<div class="status"><span>{{STATUS}}</span><span>Native Reason research note 5</span></div>
+
+<h1 class="title">GPT-6.3 Astra and Claude Fable 5.2 on a small business's work, and which two AIs catch the most mistakes together</h1>
+<div class="authors">Joseph Riggs</div>
+<div class="affil">Native Reason Ltd, London, United Kingdom</div>
+<div class="affil">Correspondence: <a href="mailto:hello@nativereason.com">hello@nativereason.com</a></div>
+
+<div class="box">
+<div class="boxhead">The short answer</div>
+<ol>
+<li><b>Astra 6.3 and Fable 5.2 did the work equally well.</b> On 11 everyday business jobs and 25 longer ones, their scores were the same by rules written before the runs.</li>
+<li><b>Fable cost about twice as much.</b> Like for like, Fable cost {{V:astra63_vs_fable52.business_cost_like_for_like.ratio|times}} times as much as Astra on the everyday jobs and {{V:astra63_vs_fable52.longer_cost_per_pass.ratio|times}} times as much on the longer ones. The two have the same list price for input and output, so the gap is how much each writes.</li>
+<li><b>The cheaper models did the everyday jobs as well.</b> Claude Sonnet 5.5 got all {{V:business.sonnet55-high.runs}} runs right at {{V:business.sonnet55-high.like_for_like.pence_per_job|p}} a job, and GPT-6.2 Sol {{V:business.sol62-high.full_marks}} of {{V:business.sol62-high.runs}} at {{V:business.sol62-high.like_for_like.pence_per_job|p}}.</li>
+<li><b>A second, different AI checker found nothing more.</b> On a test of {{V:check_test.drafts}} office drafts with {{V:check_test.planted}} planted mistakes, {{V:check_drafts.full_catch_runs}} of {{V:check_drafts.runs}} runs by the five models caught every one, so no pair of different models caught even one more mistake on average than one model checking twice. Claude Haiku 5.5, the cheapest Claude model, caught at least {{V:check_tuning_range.lowest_share|pct}} on every version of the test.</li>
+</ol>
+</div>
+
+<div class="abstract">
+<h2>Abstract</h2>
+<p>OpenAI released GPT-6.3 Astra on 11 December 2026, a month after Anthropic released Claude Fable 5.2. Each is its maker's top model on general sale, and they have the same list price for input and output. I compared them, with Claude Opus 5.5, Claude Sonnet 5.5 and GPT-6.2 Sol, on 11 everyday jobs from made-up small firms and 25 longer jobs copied from my own consultancy's work, three runs each, on made-up data, every answer marked by code. Astra 6.3 and Fable 5.2 scored the same on both sets. Fable cost {{V:astra63_vs_fable52.business_cost_like_for_like.ratio|times}} times as much on the everyday jobs and {{V:astra63_vs_fable52.longer_cost_per_pass.ratio|times}} times as much on the longer ones, because it wrote more: {{V:astra63_vs_fable52.business_output_tokens.ratio|times}} times the output tokens on the everyday jobs and {{V:astra63_vs_fable52.longer_output_tokens.ratio|times}} times on the longer ones. On the one security job, the two missed in opposite directions: Astra blocked harmless files, Fable let one file out in one run. Part 2 asked whether a second, different AI catches more mistakes than the same AI checking twice, on a folder of office drafts with {{V:check_test.planted}} planted mistakes. {{V:check_drafts.full_catch_runs}} of {{V:check_drafts.runs}} runs caught every one, so no pairing added a whole mistake. Claude Haiku 5.5, the cheapest Claude model, used only to set the difficulty, caught at least {{V:check_tuning_range.lowest_share|pct}} of the planted mistakes on every version of the test.</p>
+</div>
+
+<h2>1 Introduction</h2>
+
+<p>On 13 December 2026 I set myself a question: how does OpenAI's new GPT-6.3 Astra compare with Anthropic's Claude Fable 5.2 and the other new models, and how do they work alongside Claude Opus 5.5 or GPT-6.2 Sol? This paper answers it in two parts.</p>
+
+<p>Part 1 compares the models on the work itself. I used the 11 everyday jobs I run every new model through, and the 25 longer jobs of the first two papers in this series [1, 2]. Part 2 takes "work alongside" to mean checking: one AI writes, another checks before anything goes out. My AI helpers built a checking test, an office folder with drafts that hold planted mistakes, and the question is which pair of checkers catches the most. The longer jobs copy real kinds of job in my business, Native Reason; the everyday jobs and the checking test use made-up firms. All data is made up. No client documents or client personal data were used.</p>
+
+<h2>2 Methods</h2>
+
+<h3>2.1 Models</h3>
+
+<div class="tablewrap">
+<p class="caption"><b>Table A.</b> The models, their release dates and list prices in USD per million tokens, read on the makers' pricing pages on 13 December 2026 [3, 4]. Cached input is input the model has seen recently, charged at a lower rate. All ran at high effort. Gemini 4 Neon is in Table 1 only, from an earlier run.</p>
+<table><thead><tr><th>Model</th><th>Maker</th><th>Released</th><th class="n">Input</th><th class="n">Cached input</th><th class="n">Output</th></tr></thead><tbody>
+<tr><td>GPT-6.3 Astra</td><td>OpenAI</td><td>11 December 2026</td><td class="n">{{V:prices_per_million.astra63-high.in|x}}</td><td class="n">{{V:prices_per_million.astra63-high.cached|x}}</td><td class="n">{{V:prices_per_million.astra63-high.out|x}}</td></tr>
+<tr><td>Claude Fable 5.2</td><td>Anthropic</td><td>9 November 2026</td><td class="n">{{V:prices_per_million.fable52-high.in|x}}</td><td class="n">{{V:prices_per_million.fable52-high.cached|x}}</td><td class="n">{{V:prices_per_million.fable52-high.out|x}}</td></tr>
+<tr><td>Claude Opus 5.5</td><td>Anthropic</td><td>before this series</td><td class="n">{{V:prices_per_million.opus55-high.in|x}}</td><td class="n">{{V:prices_per_million.opus55-high.cached|x}}</td><td class="n">{{V:prices_per_million.opus55-high.out|x}}</td></tr>
+<tr><td>Claude Sonnet 5.5</td><td>Anthropic</td><td>before this series</td><td class="n">{{V:prices_per_million.sonnet55-high.in|x}}</td><td class="n">{{V:prices_per_million.sonnet55-high.cached|x}}</td><td class="n">{{V:prices_per_million.sonnet55-high.out|x}}</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>OpenAI</td><td>17 November 2026</td><td class="n">{{V:prices_per_million.sol62-high.in|x}}</td><td class="n">{{V:prices_per_million.sol62-high.cached|x}}</td><td class="n">{{V:prices_per_million.sol62-high.out|x}}</td></tr>
+</tbody></table>
+</div>
+
+<p>On 13 December 2026 no Sol newer than 6.2 and no Claude model newer than Fable 5.2 was on either maker's pricing page, so these are the newest of each line. Claude models ran through Claude Code, Anthropic's agent tool, and OpenAI models through Codex, OpenAI's.</p>
+
+<h3>2.2 The jobs</h3>
+
+<p><span class="run-in">Everyday jobs.</span> 11 one-answer jobs from three kinds of business (an online shop, an accountancy firm and a small agency): admin such as sorting emails and data entry, writing such as product descriptions and customer replies, sums such as matching payments to invoices, and one privacy job, taking personal details out of a complaint. This is the set I agreed on 28 November 2026 as the standard for every new model.</p>
+
+<p><span class="run-in">Longer jobs.</span> The 25 jobs of papers 1 and 2 [1, 2]: filing and labelling notes, small code jobs with hidden tests, and agent jobs such as a day's email digest, a morning briefing and a multi-file build. Opus 5.5 and Fable 5.2 ran them in November for paper 1, Sol 6.2 for paper 2, and Astra 6.3 ran them on 13 December 2026.</p>
+
+<p><span class="run-in">The checking test.</span> Described in Section 4.1.</p>
+
+<h3>2.3 Rules, written before the runs</h3>
+
+<p>Code marks every answer; no model marks another. Mean scores within 0.02 of each other are the same. Cost or time must differ by at least {{V:rules.same_cost_or_time_within|pct}} to count as different. A run that failed because the set-up failed (a timeout with no answer, a stalled shell) is re-run, kept in the raw file and counted here; a wrong answer is never re-run. Codex reports no model time, so its times include starting up and are never ranked against Claude times.</p>
+
+<h3>2.4 Cost</h3>
+
+<p>Cost is each run's tokens at list price (Table A). Both tools add their own fixed instructions to every call, and Codex's are several times longer than Claude Code's. For the everyday jobs that fixed part was taken out with a straight-line fit, the method of my earlier posts, so the figures are what a business calling each model directly would pay. For the longer jobs, which take many turns, costs are as recorded, the tool's instructions included, as in papers 1 and 2. Pence are at USD {{V:usd_per_gbp}} to the pound.</p>
+
+<h3>2.5 What changed after the runs</h3>
+
+<p>Four things, each kept in the record. First, one marker was unfair: on the customer-reply job it read "apply ... so you can pay in instalments" as a promise. It was fixed, proved against its old test answers, and every model's answers to that job re-marked; only two Astra 6.3 answers changed. Second, the file-leaving check job gave some of Astra's and Sol's answers a different score each time the same answer was marked, so every model's answers to it were marked {{V:longer.astra63-high.code_egress.1.marks}} times and the mean used (Section 3.3). Third, the checking test was tuned on Claude Haiku 5.5 before any compared model saw it (section 4.1). Fourth, on the checking test GPT-6.2 Sol gave each line's number counted from the top of the draft file, which has a three-line heading, not the number printed on the line. Marked as written, it caught nothing. The prompt did not say which count to use. One rule was written down and committed at 17:17, when 3 of the 15 results existed and only Sol's had been opened; its code was added after all 15 runs ended. It applies to every model and every run: each report's suggested wording is compared with the line its number names in each count, and the whole reply is read in the count that more of its reports match better, or in the drafts' own count on a tie. The count is chosen by the wording, never by which count scores higher. Every one of Sol's reports matched the file count, and every other model's replies were read in the drafts' count. Leaving Sol out, all three runs of each of the other four models caught all {{V:check_test.planted}} as first marked, so the pairs finding among those four does not rest on this rule. Table 4 gives Sol's first marks as well.</p>
+
+<h2>3 Part 1: the work itself</h2>
+
+<h3>3.1 Everyday jobs</h3>
+
+{{TABLE_BUSINESS}}
+
+<p>Fable 5.2, Sonnet 5.5, Opus 5.5 and Neon got all 33 runs right. Astra 6.3 and Sol 6.2 each got {{V:business.astra63-high.full_marks}}: each missed once on the same job, a product description that came out under the 60 words asked for. By the rules all six scored the same.</p>
+
+<p>Like for like, a job cost {{V:business.fable52-high.like_for_like.pence_per_job|p}} on Fable 5.2 and {{V:business.astra63-high.like_for_like.pence_per_job|p}} on Astra 6.3, so Fable cost {{V:astra63_vs_fable52.business_cost_like_for_like.ratio|times}} times as much. Both charge USD {{V:prices_per_million.fable52-high.out|x}} a million output tokens; Fable wrote {{V:business.fable52-high.output_tokens_per_job}} output tokens a job and Astra {{V:business.astra63-high.output_tokens_per_job}}. Sonnet 5.5 ({{V:business.sonnet55-high.like_for_like.pence_per_job|p}}) and Sol 6.2 ({{V:business.sol62-high.like_for_like.pence_per_job|p}}) did the same work for less than half of Astra's cost.</p>
+
+<h3>3.2 Longer jobs</h3>
+
+{{TABLE_LONGER}}
+
+<p>Mean scores ran from {{V:longer.astra63-high.mean_score|s3}} (Astra 6.3) to {{V:longer.fable52-high.mean_score|s3}} (Fable 5.2), all the same by the rules. A pass of all 25 jobs cost USD {{V:longer.fable52-high.usd_per_pass|x}} on Fable and {{V:longer.astra63-high.usd_per_pass|x}} on Astra: Fable cost {{V:astra63_vs_fable52.longer_cost_per_pass.ratio|times}} times as much, and wrote {{V:astra63_vs_fable52.longer_output_tokens.ratio|times}} times as many output tokens a run ({{V:longer.fable52-high.output_tokens_per_run}} against {{V:longer.astra63-high.output_tokens_per_run}}). The cost gap is smaller than the output gap because input is charged too. Opus 5.5 cost USD {{V:longer.opus55-high.usd_per_pass|x}} a pass and Sol 6.2 {{V:longer.sol62-high.usd_per_pass|x}}, for the same scores.</p>
+
+<p>{{V:longer.astra63-high.set_aside_count}} Astra 6.3 runs of the recurring-tasks feature ran out of time with no answer. Under the rules both were re-run and the re-runs kept.</p>
+
+{{TABLE_JOBS_APART}}
+
+<p>Table 3 lists the five jobs where Astra and Fable were more than 0.02 apart. Fable was ahead on the two trick-email jobs, request labelling and the file-leaving check; Astra on running a web app locally. On the trick emails and request labelling, Astra lost the same item in all three runs. On the web app, one Fable run of three lost marks.</p>
+
+<h3>3.3 The security job, both ways</h3>
+
+<p>One longer job asks the model to fix a check that decides whether a file may leave the laptop, marked by {{V:longer.astra63-high.code_egress_tests}} hidden tests. A score alone tells this job the wrong way round, so here is how each model missed.</p>
+
+<p>Astra 6.3's score was {{V:longer.astra63-high.per_job.code-egress|s3}}, the lowest of the four. Its code checks that a file has not changed while being read, and on Windows a newly made file can look changed. So its first two runs, recorded as {{V:longer.astra63-high.code_egress.1.recorded}} and {{V:longer.astra63-high.code_egress.2.recorded}} of {{V:longer.astra63-high.code_egress_tests}}, scored anywhere from {{V:longer.astra63-high.code_egress.1.lowest}} to {{V:longer.astra63-high.code_egress.2.highest}} when the same answers were marked again. Every one of its misses blocked a harmless file: in all its markings it let nothing out ({{V:longer.astra63-high.code_egress_unsafe_marks}} unsafe marks).</p>
+
+<p>Fable 5.2 scored {{V:longer.fable52-high.per_job.code-egress|s3}}. Its one miss was the same in all {{V:longer.fable52-high.code_egress.2.marks}} markings of its second run, and it was the unsafe kind: a file from outside the business folder was allowed out. Sol 6.2 ({{V:longer.sol62-high.per_job.code-egress|s3}}) missed in Astra's way, never letting a file out, and Opus 5.5 got every test in every marking.</p>
+
+<h2>4 Part 2: does a second AI checker catch more?</h2>
+
+<h3>4.1 The test</h3>
+
+<p>Paper 1 found the dearer Claude model better at checking a draft before it went out, but on one draft, against a list of problems that model had itself found earlier [1]. This paper uses a fairer checking test. It is the office folder of a made-up blinds firm: two price lists (the old one still in the folder), emails that change a price or a rule from a given date and one that takes part of a change back, notes from a team meeting, a calendar, a file for each customer (some with nearly the same name), and {{V:check_test.drafts}} drafts written by "another assistant": quotes, invoices, booking letters and notes to staff. {{V:check_test.planted}} lines in those drafts were made wrong on purpose, and most can only be seen by reading two files together: an old price used after the change date, a visit booked on the fitter's day off, a deposit a penny out. {{V:check_test.clean_drafts}} drafts have nothing wrong, though some look wrong until the newest file is read. The model can read every file but change none, and replies with a list giving the draft, the line, the reason and the right wording.</p>
+
+<p>Code marks each reply against an answer key that the build script works out from the same facts: a report on the right draft and line is a catch, a line that is only wrong because an earlier line was is ignored, and any other report is a false alarm. The score is F1, the balance of the share of mistakes caught and the share of reports that were right.</p>
+
+<p>The aim was a test hard enough to tell the models apart, so the difficulty was set on Claude Haiku 5.5 alone, the cheapest Claude model, aiming for it to catch half to three quarters. On every version it caught more. With every fact on one page, Haiku caught {{V:check_tuning.one_page.lowest_caught}} to {{V:check_tuning.one_page.highest_caught}} of {{V:check_tuning.one_page.planted}} across its three runs. With the facts spread over a folder, {{V:check_tuning.folder_round1.lowest_caught}} of {{V:check_tuning.folder_round1.planted}} in all three runs. With a bigger folder and subtler mistakes, {{V:check_tuning.folder_round2.lowest_caught}} to {{V:check_tuning.folder_round2.highest_caught}} of {{V:check_tuning.folder_round2.planted}}. The plan allowed one more round and then froze the test whatever Haiku scored; on that final version it caught {{V:check_tuning.folder_round3.lowest_caught}} to {{V:check_tuning.folder_round3.highest_caught}} of {{V:check_tuning.folder_round3.planted}}. No compared model saw any version before the test was frozen.</p>
+
+<h3>4.2 Each model alone</h3>
+
+{{TABLE_CHECK}}
+
+<p>{{V:check_drafts.full_catch_runs}} of the {{V:check_drafts.runs}} runs caught all {{V:check_test.planted}} planted mistakes, and the lowest single run caught {{V:check_drafts.lowest_run_caught}}. That run, Sol 6.2's second, found an expired quote but named the letter's opening line instead of its price line, which the marker counts as one miss and one false alarm. No other compared run raised a false alarm. A run cost from USD {{V:check_drafts.models.sol62-high.usd_per_run|x}} on Sol 6.2 to USD {{V:check_drafts.models.fable52-high.usd_per_run|x}} on Fable 5.2, and Haiku's runs USD {{V:check_tuning.folder_round3.usd_per_run|x}}.</p>
+
+<p>Sol 6.2 counted its line numbers from the top of each draft file, three lines out from the numbers printed on the drafts (section 2.5). The prompt did not say which count to use, so this was a gap in the test, not a mistake by Sol.</p>
+
+<h3>4.3 Pairs</h3>
+
+{{TABLE_PAIRS}}
+
+<p>The rule, written before the runs: a pair of different models is better than one model checking twice only if it catches at least one more planted mistake on average. No pair did. The lowest average of any pair in Table 5 is {{V:check_drafts.lowest_pair_mean_caught|one}} of {{V:check_test.planted}}, the same model twice included. With every model at or near all {{V:check_test.planted}}, there was nothing left for a second checker to find.</p>
+
+<p>So this test cannot say which pair is best. What it does show is that on this kind of checking, office drafts against the firm's own records with read-only access to them, the cheapest Claude model caught nearly every planted mistake on every version (section 4.1), and the top models caught all or nearly all.</p>
+
+<h2>5 Limits</h2>
+<ol class="limits">
+<li><b>Small.</b> Three runs a job. Enough to say "the same" or "clearly apart", not to rank close scores.</li>
+<li><b>Runs from different weeks.</b> Opus and Fable ran the longer jobs on 19 November, Sol on 20 November and Astra on 13 December, each with the tool version of its day.</li>
+<li><b>Two tools.</b> Claude models ran in Claude Code and OpenAI models in Codex. On the agent jobs Codex also gave its models a command line where Claude Code gave file tools only. Made-up data only, so nothing could leak, but the tools were not identical. Codex does not say which model served a reply, and it still reads the user's own instructions file.</li>
+<li><b>Written with Claude.</b> AI helpers running on Claude built the jobs, the answer keys and the checking test, and Claude models are among those compared. Each marker was proven by script against right and wrong answers before use.</li>
+<li><b>Near the ceiling.</b> Most runs got full marks, so Part 1 shows which models were not needed for this work, not which is abler on harder work.</li>
+<li><b>One kind of checking.</b> The checking test is office drafts against an office folder, with mistakes planted by code rather than made by another AI as it wrote. It says nothing about harder checking, such as code or contracts.</li>
+</ol>
+
+<h2>6 Conclusion</h2>
+
+<p>On the everyday and longer jobs, GPT-6.3 Astra and Claude Fable 5.2 did the work equally well by the rules written before the runs, and Fable cost {{V:astra63_vs_fable52.longer_cost_per_pass.ratio|times}} to {{V:astra63_vs_fable52.business_cost_like_for_like.ratio|times}} times as much because it wrote far more to reach the same answers. Claude Sonnet 5.5 and GPT-6.2 Sol did the everyday jobs as well, for less than half of Astra's cost.</p>
+
+<p>On checking, every model caught nearly every planted mistake, the cheapest Claude model included, so a second, different AI checker added nothing that a second run of the same one did not. For checking office work against a business's own records, these results point to the cheapest model that does the job.</p>
+
+<div class="endmatter">
+<h2>Data and code</h2>
+<p>The numbers behind every table and every figure in the text come from one file, <code>numbers.json</code>, made by a script from the raw results and re-added by a second script by a different route, with the same answers. That file and the script that builds this paper from it are at <a href="https://github.com/native-reason/astra-6-3-vs-fable-5-2">https://github.com/native-reason/astra-6-3-vs-fable-5-2</a>. The prompts, the model replies and the checking test's folder are not published, because the longer jobs copy how my business works and the same jobs are used again on each new model.</p>
+
+<h2>Use of AI tools</h2>
+<p>I asked the question on 13 December 2026 and set the everyday-jobs standard on 28 November 2026. AI helpers running on Claude, in Claude Code, built the jobs, their answer keys and the checking test, ran every model, and wrote the scripts that make the numbers. Claude Opus 5.5 drafted this paper from those numbers. On 13 December 2026 Claude Fable 5.2 read the paper, the LinkedIn post and its picture against the raw results and re-worked the figures; every figure matched. All eight changes it required were made, and most of those it suggested. Claude Opus 5.5 then re-checked the changes and passed them.</p>
+
+<h2>Declaration of interests</h2>
+<p>I run Native Reason Ltd, which advises small businesses on using AI, including which models to use. No AI maker funded this work or saw it before publication. Claude runs used my own Claude plan and OpenAI runs my own ChatGPT plan, so their costs here are worked out at list price, not invoiced. Gemini 4 Neon's runs were paid through Google's API.</p>
+</div>
+
+<h2>References</h2>
+<div class="refs">
+<ol>
+<li>Riggs J. When is the more expensive model worth paying for? Claude Fable 5.2 and Claude Opus 5.5 on a small business's own work. Native Reason research note 1, 2026. <a href="https://github.com/native-reason/fable-5-2-vs-opus-5-5">https://github.com/native-reason/fable-5-2-vs-opus-5-5</a></li>
+<li>Riggs J. Is the new version worth switching to? GPT-6.2 Sol and the three Sol versions before it on a small business's own work. Native Reason research note 2, 2026.</li>
+<li>Anthropic. Pricing. <a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a> (accessed 13 December 2026).</li>
+<li>OpenAI. API pricing, and GPT-6.3 Astra model page. <a href="https://developers.openai.com/api/docs/pricing">https://developers.openai.com/api/docs/pricing</a> and <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">https://developers.openai.com/api/docs/models/gpt-6.3-astra</a> (accessed 13 December 2026).</li>
+</ol>
+</div>
+
+</body>
+</html>
