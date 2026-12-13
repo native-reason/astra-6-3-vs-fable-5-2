@@ -93,8 +93,9 @@ def fill_values(text, numbers):
 
 
 def table(head, rows, numeric_from=1, caption="", note=""):
-    cells = "".join(f"<th{' class=\"n\"' if i >= numeric_from else ''}>{html.escape(h)}</th>" for i, h in enumerate(head))
-    body = "".join("<tr>" + "".join(f"<td{' class=\"n\"' if i >= numeric_from else ''}>{html.escape(str(c))}</td>"
+    numeric = ' class="n"'  # outside the f-strings: a backslash inside one is an error before Python 3.12
+    cells = "".join(f"<th{numeric if i >= numeric_from else ''}>{html.escape(h)}</th>" for i, h in enumerate(head))
+    body = "".join("<tr>" + "".join(f"<td{numeric if i >= numeric_from else ''}>{html.escape(str(c))}</td>"
                                     for i, c in enumerate(row)) + "</tr>" for row in rows)
     return (f'<div class="tablewrap"><p class="caption">{caption}</p><table><thead><tr>{cells}</tr></thead>'
             f'<tbody>{body}</tbody></table>' + (f'<p class="note">{note}</p>' if note else "") + "</div>")
