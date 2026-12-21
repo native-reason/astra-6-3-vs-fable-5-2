@@ -211,6 +211,13 @@ def check_wording(numbers):
     check = numbers["check_drafts"]
     if check["catches_possible"] - check["caught_total"] > 1:
         raise SystemExit("the text calls the checking test saturated; more than one possible catch was missed")
+    planted = numbers["check_test"]["planted"]
+    if check["lowest_pair_mean_caught"] != planted:
+        raise SystemExit("the text says every pairing of two runs, the same model twice included, caught every planted mistake; one did not")
+    short = [config for config, model in check["models"].items() if min(model["caught"]) < planted]
+    if short != ["sol62-high"] or sorted(check["models"]["sol62-high"]["caught"]).count(planted - 1) != 1 \
+            or check["pairs"]["sol62-high+sol62-high"]["mean_caught"] != planted:
+        raise SystemExit("section 4.3 says the one miss was in a single Sol 6.2 run and another Sol run made it up; it no longer was")
 
 
 TABLES = {"TABLE_BUSINESS": table_business, "TABLE_LONGER": table_longer, "TABLE_JOBS_APART": table_jobs_apart,
