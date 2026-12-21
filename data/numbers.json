@@ -1,5 +1,5 @@
 {
-  "made": "2026-12-13T17:41:13+00:00",
+  "made": "2026-12-21T00:07:19+00:00",
   "usd_per_gbp": 1.311,
   "rules": {
     "same_score_within": 0.02,
@@ -819,6 +819,10 @@
       "ratio": 0.465,
       "verdict": "second higher"
     },
+    "business_cost_recorded": {
+      "ratio": 1.713,
+      "verdict": "first higher"
+    },
     "business_output_tokens": {
       "ratio": 0.404,
       "verdict": "second higher"
@@ -1190,7 +1194,9 @@
     "lowest_pair_mean_caught": 41,
     "lowest_run_caught": 40,
     "full_catch_runs": 14,
-    "runs": 15
+    "runs": 15,
+    "caught_total": 614,
+    "catches_possible": 615
   },
   "check_tuning": {
     "one_page": {

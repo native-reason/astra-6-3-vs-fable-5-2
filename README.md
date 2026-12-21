@@ -7,10 +7,10 @@ OpenAI released GPT-6.3 Astra on 11 December 2026, a month after Anthropic relea
 
 ## The short answer
 
-1. **Astra 6.3 and Fable 5.2 did the work equally well.** On 11 everyday business jobs and 25 longer ones, their scores were the same by rules written before the runs.
-2. **Fable cost about twice as much.** Like for like, 2.2 times as much as Astra on the everyday jobs and 1.7 times on the longer ones. The list prices are the same, so the gap is how much each writes: Fable wrote 2.5 times the output tokens on the everyday jobs and 4.1 times on the longer ones.
-3. **The cheaper models did the everyday jobs as well.** Claude Sonnet 5.5 got all 33 runs right at 0.80p a job, and GPT-6.2 Sol 32 of 33 at 0.69p, against 1.70p for Astra and 3.67p for Fable.
-4. **A second, different AI checker found nothing more.** On a test of 57 office drafts with 41 planted mistakes, 14 of 15 runs by the five models caught every one, so no pair of different models caught even one more mistake on average than one model checking twice. Claude Haiku 5.5, the cheapest Claude model, caught at least 89% on every version of the test.
+1. **Astra 6.3 and Fable 5.2 scored the same, within a margin set before the runs.** On 11 everyday business jobs and 25 longer ones, their mean scores were within 0.02 of each other, the margin the rules count as the same. That is a rule written in advance, not a statistical test that the two are equal.
+2. **Which cost more depends on how they are called.** On the everyday jobs, as recorded through the two command-line tools, a job cost 12.48p on Astra and 7.28p on Fable, so Astra cost 1.7 times as much, because Codex adds several times more fixed instructions to each call than Claude Code. With those instructions taken out, the order reverses: 3.67p on Fable and 1.70p on Astra, Fable 2.2 times as much. That second pair is an estimate, from a straight-line fit, of what calling each model directly would cost; it was not measured by direct calls. On the longer jobs, as recorded, Fable cost 1.7 times as much. The list prices for input and output are the same, and Fable wrote more: 2.5 times the output tokens on the everyday jobs and 4.1 times on the longer ones.
+3. **The cheaper models did the everyday jobs as well.** Claude Sonnet 5.5 got all 33 runs right at 1.94p a job through its tool, and GPT-6.2 Sol 32 of 33 at 3.40p; estimated direct, 0.80p and 0.69p. Either way, less than half of Astra's cost.
+4. **A second, different AI checker found nothing more, but the test left it no room to.** On a test of 57 office drafts with 41 planted mistakes, the five models' 15 runs made 614 of the 615 catches possible, and 14 runs caught every one. So no pair of different models could catch even one more mistake on average than one model checking twice, and this is not evidence that a second, different checker does not help. Claude Haiku 5.5, the cheapest Claude model, caught at least 89% on every version of the test.
 
 All data is made up. The everyday jobs and the checking test use made-up firms, and the longer jobs copy kinds of work in my own business. No client documents or client personal data were used.
 
@@ -27,18 +27,18 @@ Part 1: 11 everyday jobs (4 admin, 3 writing, 3 numbers, 1 privacy) and the 25 l
 | `paper/paper.pdf` | The paper |
 | `paper/paper.src.html` | Its source; every number in it is a marker that `scripts/build.py` fills from `data/numbers.json` |
 | `paper/paper.html` | The filled-in source the PDF is printed from |
-| `data/numbers.json` | Every figure the paper uses: list prices; the everyday jobs (runs right, by group, cost like for like, output tokens); the longer jobs (mean score, full marks, cost of a pass, output tokens, score per job); the Astra and Fable comparison; the checking test (each model's catches and false alarms per run, every pair, the tuning runs on Haiku) |
+| `data/numbers.json` | Every figure the paper uses: list prices; the everyday jobs (runs right, by group, cost a job as recorded through the tool and estimated direct, the tool's fixed part from the fit, output tokens); the longer jobs (mean score, full marks, cost of a pass, output tokens, score per job); the Astra and Fable comparison; the checking test (each model's catches and false alarms per run, catches made against catches possible, every pair, the tuning runs on Haiku) |
 | `scripts/build.py` | Fills the source from `numbers.json` and prints the PDF |
 
 ## What is not here
 
-The prompts, the model replies, the raw run files and the checking test's folder are not published, because the longer jobs copy how my business works and the same jobs are used again on each new model. `numbers.json` is made from the raw runs by a private script, and a second script re-adds every figure by a different route; all 84 figures came out the same.
+The prompts, the model replies, the raw run files and the checking test's folder are not published, because the longer jobs copy how my business works and the same jobs are used again on each new model. `numbers.json` is made from the raw runs by a private script, and a second script re-adds every figure by a different route; all 92 figures came out the same.
 
 ## How the numbers were produced
 
 - Claude models ran through Claude Code and OpenAI models through Codex, on one Windows laptop, headless, all at high effort, each tool at the version of the day of its run (Claude Code 2.1.328 to 2.1.345, Codex 0.171.0 to 0.177.3). Gemini 4 Neon, in Table 1 only, ran through Google's API on 28 November 2026.
 - Everyday jobs: Astra 6.3, Fable 5.2 and Sonnet 5.5 ran on 13 December 2026, Opus 5.5 on 28 November and Sol 6.2 on 30 November. Longer jobs: Opus 5.5 and Fable 5.2 on 19 November, Sol 6.2 on 20 November and Astra 6.3 on 13 December. The checking test: all five on 13 December.
-- Cost is each run's tokens at list price, read on the makers' pricing pages on 13 December 2026. For the everyday jobs, each tool's own fixed instructions were taken out with a straight-line fit, so the figure is what calling the model directly would cost. For the longer jobs, costs are as recorded, the tool's instructions included. Pence are at USD 1.311 to the pound. The runs used my own Claude and ChatGPT plans, so for me it was allowance used, not money; Neon's cost is what Google's API charged.
+- Cost is each run's tokens at list price, read on the makers' pricing pages on 13 December 2026. For the everyday jobs the paper gives two costs: as recorded through the tool, the tool's own fixed instructions included, and an estimate of what calling the model directly would cost, with those instructions taken out by a straight-line fit. The estimate was not measured by calling the models directly. The two put Astra and Fable in opposite order. For the longer jobs, costs are as recorded only, the tool's instructions included. Pence are at USD 1.311 to the pound. The runs used my own Claude and ChatGPT plans, so for me it was allowance used, not money; Neon's cost is what Google's API charged.
 - Codex reports no model time, so times are never compared across the two tools.
 - AI helpers running on Claude built the jobs, their answer keys and the checking test, ran every model, and wrote the scripts that make the numbers. Each marker was proven by script against right and wrong answers before use. Claude Opus 5.5 drafted the paper.
 
@@ -47,7 +47,7 @@ The prompts, the model replies, the raw run files and the checking test's folder
 - Mean scores within 0.02 of each other are the same. Cost or time must differ by at least 15% to count as different.
 - A run that failed because the set-up failed (a timeout with no answer, a stalled shell) is re-run, kept in the raw file and counted; a wrong answer is never re-run.
 - Checking: a pair of different models is better than one model checking twice only if it catches at least one more planted mistake on average.
-- No significance tests; three runs a job are too few.
+- No significance tests; three runs a job are too few. "The same" is the margin above, not a statistical test of equivalence.
 
 ## What changed after the runs
 
@@ -56,7 +56,7 @@ Four things, each described in the paper's Section 2.5: one unfair marker on the
 ## Rebuilding
 
 ```
-python scripts/build.py --status "Version 1, 13 December 2026"
+python scripts/build.py --status "Version 1, 21 December 2026"
 ```
 
 It needs Python 3 (standard library only) and Chrome, Edge or Brave installed to print the PDF; `python scripts/build.py --no-pdf` builds the HTML only. Without `--status`, page 1 says "Draft, not published".
@@ -67,7 +67,7 @@ Corrections will be made as new versions, with earlier versions kept in the hist
 
 | Version | Date | Change |
 |---|---|---|
-| 1 | 13 December 2026 | First release. Before release, Claude Fable 5.2 checked the paper against the raw results (every figure matched; its wording changes were made) and Claude Opus 5.5 re-checked those changes |
+| 1 | 21 December 2026 | First release. Before release, Claude Fable 5.2 checked the paper against the raw results (every figure matched; its wording changes were made) and Claude Opus 5.5 re-checked those changes. On 21 December 2026 GPT-6.3 Astra, one of the models compared, reviewed it through Codex; the paper now gives both everyday-job costs, describes "the same" as a margin set in advance, restates the sample-size limit and says the checking test was too full to show a second checker helping |
 
 ## Citation
 
@@ -81,7 +81,7 @@ Corrections will be made as new versions, with earlier versions kept in the hist
   year        = {2026},
   month       = dec,
   address     = {London, United Kingdom},
-  note        = {Version 1, 13 December 2026}
+  note        = {Version 1, 21 December 2026}
 }
 ```
 

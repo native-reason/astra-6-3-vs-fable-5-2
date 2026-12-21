@@ -92,12 +92,13 @@ def fill_values(text, numbers):
     return re.sub(r"\{\{V:([^}]+)\}\}", one, text)
 
 
-def table(head, rows, numeric_from=1, caption="", note=""):
+def table(head, rows, numeric_from=1, caption="", note="", cls=""):
     numeric = ' class="n"'  # outside the f-strings: a backslash inside one is an error before Python 3.12
     cells = "".join(f"<th{numeric if i >= numeric_from else ''}>{html.escape(h)}</th>" for i, h in enumerate(head))
     body = "".join("<tr>" + "".join(f"<td{numeric if i >= numeric_from else ''}>{html.escape(str(c))}</td>"
                                     for i, c in enumerate(row)) + "</tr>" for row in rows)
-    return (f'<div class="tablewrap"><p class="caption">{caption}</p><table><thead><tr>{cells}</tr></thead>'
+    table_class = f' class="{cls}"' if cls else ""
+    return (f'<div class="tablewrap"><p class="caption">{caption}</p><table{table_class}><thead><tr>{cells}</tr></thead>'
             f'<tbody>{body}</tbody></table>' + (f'<p class="note">{note}</p>' if note else "") + "</div>")
 
 
@@ -108,14 +109,19 @@ def table_business(numbers):
         g = b["groups"]
         rows.append([NAMES[config], f"{b['full_marks']} of {b['runs']}", f"{g['Admin']['full_marks']}/{g['Admin']['runs']}",
                      f"{g['Writing']['full_marks']}/{g['Writing']['runs']}", f"{g['Numbers']['full_marks']}/{g['Numbers']['runs']}",
-                     f"{g['Privacy']['full_marks']}/{g['Privacy']['runs']}", f"{b['like_for_like']['pence_per_job']:.2f}p",
-                     f"{b['output_tokens_per_job']:,}"])
-    return table(["Model", "Right, all runs", "Admin", "Writing", "Numbers", "Privacy", "Cost a job", "Output tokens a job"],
-                 rows, caption="<b>Table 1.</b> The 11 everyday business jobs, 3 runs each (33 runs a model). Cost is list price, "
-                 "worked out as if each model were called directly (the tool's own fixed instructions taken out), in pence at "
-                 f"USD {numbers['usd_per_gbp']} to the pound.",
+                     f"{g['Privacy']['full_marks']}/{g['Privacy']['runs']}", f"{b['recorded']['pence_per_job']:.2f}p",
+                     f"{b['like_for_like']['pence_per_job']:.2f}p", f"{b['output_tokens_per_job']:,}"])
+    # Both costs, because they put Astra and Fable in opposite order (outside review by GPT-6.3 Astra, 2026-12-21).
+    # Nine columns: the smaller table style (b1) keeps every column on the page and each model name on one line.
+    return table(["Model", "Right", "Admin", "Writing", "Numbers", "Privacy", "Cost a job, through the tool",
+                  "Cost a job, direct (estimate)", "Output tokens a job"],
+                 rows, cls="b1", caption="<b>Table 1.</b> The 11 everyday business jobs, 3 runs each (33 runs a model). Both costs are list "
+                 f"price in pence at USD {numbers['usd_per_gbp']} to the pound. <i>Through the tool</i> is as recorded, the "
+                 "tool's own fixed instructions included. <i>Direct (estimate)</i> takes those instructions out with a "
+                 "straight-line fit (section 2.4), to estimate what calling each model directly would cost; it was not "
+                 "measured by calling the models directly.",
                  note="Astra 6.3, Fable 5.2 and Sonnet 5.5 ran on 13 December 2026; Opus 5.5 and Gemini 4 Neon on 28 November; "
-                      "Sol 6.2 on 30 November. Neon's cost is what Google's API charged.")
+                      "Sol 6.2 on 30 November. Neon ran through Google's API, so both its costs are what the API charged.")
 
 
 def table_longer(numbers):
@@ -194,6 +200,17 @@ def check_wording(numbers):
     round1 = numbers["check_tuning"]["folder_round1"]
     if round1["lowest_caught"] != round1["highest_caught"]:
         raise SystemExit("section 4.1 says Haiku's folder round 1 caught the same 'in all three runs'; it no longer did")
+    astra, fable = business["astra63-high"], business["fable52-high"]
+    if not (astra["recorded"]["usd_per_job"] > fable["recorded"]["usd_per_job"]
+            and fable["like_for_like"]["usd_per_job"] > astra["like_for_like"]["usd_per_job"]):
+        raise SystemExit("the text says the everyday-job cost order reverses between the two bases; it no longer does")
+    for cheaper in ("sonnet55-high", "sol62-high"):
+        for basis in ("recorded", "like_for_like"):
+            if business[cheaper][basis]["usd_per_job"] * 2 >= astra[basis]["usd_per_job"]:
+                raise SystemExit(f"the text says {cheaper} cost less than half of Astra's on either basis; {basis} does not")
+    check = numbers["check_drafts"]
+    if check["catches_possible"] - check["caught_total"] > 1:
+        raise SystemExit("the text calls the checking test saturated; more than one possible catch was missed")
 
 
 TABLES = {"TABLE_BUSINESS": table_business, "TABLE_LONGER": table_longer, "TABLE_JOBS_APART": table_jobs_apart,
